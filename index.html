@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marvie Kings | In the pursuit of knowledge... the herald of a fix.</title>
+<meta name="description" content="Official website of Marvie Kings. Minister, author, singer and law student learning cybersecurity and Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--graphite:#15191F;--lime:#C8F135;--cream:#F6F1E7;--ink:#1D232B;--muted:#AAB3BC}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Manrope',sans-serif;background:var(--graphite);color:#fff}
+a{color:inherit;text-decoration:none}
+.hero{min-height:100svh;display:flex;flex-direction:column;padding:28px 24px 34px;background:radial-gradient(circle at 80% 15%,rgba(200,241,53,.16),transparent 34%),linear-gradient(180deg,#1B2129,var(--graphite))}
+nav{display:flex;justify-content:space-between;align-items:center;letter-spacing:.28em;font-size:12px;text-transform:uppercase}
+.logo{font-family:'Marcellus',serif;font-size:26px;letter-spacing:.08em}
+.logo span{color:var(--lime)}
+.hero-main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:900px}
+.eyebrow{color:var(--lime);letter-spacing:.32em;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:22px}
+h1{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(52px,13vw,118px);line-height:.98;letter-spacing:.04em;text-transform:uppercase}
+.tagline{font-family:'Marcellus',serif;font-size:clamp(24px,6vw,42px);line-height:1.25;margin-top:28px;max-width:720px}
+.tagline em{color:var(--lime)}
+.roles{letter-spacing:.3em;font-size:11px;color:var(--muted);text-transform:uppercase;margin-top:24px}
+.buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{padding:16px 30px;border-radius:999px;font-weight:800;font-size:14px}
+.btn-lime{background:var(--lime);color:var(--graphite)}
+.btn-outline{border:1px solid rgba(255,255,255,.55)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid rgba(255,255,255,.16);padding-top:22px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.about{background:var(--cream);color:var(--ink);padding:84px 24px}
+.wrap{max-width:1100px;margin:auto}
+.about h2{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(38px,8vw,68px);line-height:1.08;max-width:760px}
+.about p{font-size:18px;line-height:1.75;color:#4B5563;max-width:720px;margin-top:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:44px}
+.card{background:#fff;border-radius:24px;padding:28px;box-shadow:0 18px 45px rgba(21,25,31,.08)}
+.card small{color:#7A8B00;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:11px}
+.card h3{font-family:'Marcellus',serif;font-weight:400;font-size:30px;margin:14px 0 10px}
+.card p{font-size:15px;margin:0}
+footer{padding:42px 24px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav><a class="logo" href="#">M<span>K</span></a><span>Menu</span></nav>
+  <div class="hero-main">
+    <p class="eyebrow">Official Website</p>
+    <h1>Marvie<br>Kings</h1>
+    <p class="tagline">In the pursuit of knowledge... <em>the herald of a fix.</em></p>
+    <p class="roles">Minister · Author · Singer</p>
+    <div class="buttons">
+      <a class="btn btn-lime" href="#about">Book Marvie</a>
+      <a class="btn btn-outline" href="#about">Learn More</a>
+    </div>
+  </div>
+  <div class="quick"><span>Books</span><span>Speaking</span><span>Music</span><span>Writing</span></div>
+</header>
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>One pursuit.<br>Many expressions.</h2>
+    <p>Marvie Kings is a minister, author and singer, and a law student learning cybersecurity and Python. Different rooms, same pursuit: knowledge, truth, and the repair of broken things.</p>
+    <div class="cards">
+      <article class="card"><small>01</small><h3>The Pulpit</h3><p>Ministry, teaching and speaking that calls people back to truth.</p></article>
+      <article class="card"><small>02</small><h3>The Page</h3><p>Books and writing on faith, life, law and becoming.</p></article>
+      <article class="card"><small>03</small><h3>The Courtroom</h3><p>Studying law, language, evidence and justice.</p></article>
+      <article class="card"><small>04</small><h3>The Code</h3><p>Learning cybersecurity and Python, one system at a time.</p></article>
+    </div>
+  </div>
+</section>
+<footer>Marvie Kings · The herald of a fix</footer>
+</body>
+</html>
