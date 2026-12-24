@@ -185,5 +185,25 @@ footer{padding:42px 24px;text-align:center;color:#AAB3BC;font-size:13px;letter-s
     }
   });
 </script>
+<script>
+  document.querySelectorAll('a, button, span, div, li').forEach(function(el){
+    var label = el.textContent.trim().toUpperCase();
+    var targets = {
+      'BOOKS': 'books',
+      'SPEAKING': 'speaking',
+      'MUSIC': 'music',
+      'WRITING': 'writing'
+    };
+    if (targets[label] && el.children.length === 0) {
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function(){
+        var target = document.getElementById(targets[label]);
+        if (target) {
+          target.scrollIntoView({behavior:'smooth'});
+        }
+      });
+    }
+  });
+</script>
 </body>
 </html>
