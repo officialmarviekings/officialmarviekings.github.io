@@ -230,5 +230,18 @@ footer{padding:42px 24px;text-align:center;color:#AAB3BC;font-size:13px;letter-s
   if (footer) { footer.parentNode.insertBefore(music, footer); }
   else { document.body.appendChild(music); }
 </script>
+<script>
+  var musicSection = document.getElementById('music');
+  if (musicSection) {
+    var label = musicSection.querySelector('p');
+    var heading = musicSection.querySelector('h2');
+    var paragraphs = musicSection.querySelectorAll('p');
+    if (label) { label.style.fontWeight = '900'; }
+    if (heading) { heading.style.fontWeight = '900'; heading.style.letterSpacing = '-1px'; }
+    if (paragraphs[1]) {
+      paragraphs[1].textContent = 'All songs by Marvie Kings to date are published under “House of TYAGOG”, a gospel group he manages and directs. He is the writer, composer, and executive producer of all the songs there. His voice can also be heard on most of them. Start with this one:';
+    }
+  }
+</script>
 </body>
 </html>
