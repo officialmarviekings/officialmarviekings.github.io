@@ -249,5 +249,76 @@ footer{padding:42px 24px;text-align:center;color:#AAB3BC;font-size:13px;letter-s
     musicTitle.textContent = 'Hallowed Be Your Name';
   }
 </script>
+<script>
+  // PHOTOS + EVENTS
+  var nav = document.querySelector('nav') || document.querySelector('header');
+  if (nav) {
+    ['Photos','Events'].forEach(function(name){
+      var a = document.createElement('a');
+      a.href = '#' + name.toLowerCase();
+      a.textContent = name.toUpperCase();
+      a.style.cssText = 'color:inherit;text-decoration:none;font-weight:900;margin-left:20px;';
+      nav.appendChild(a);
+    });
+  }
+
+  var photos = [
+    'Meta_AI_AQON3FrQehY-cMjqWo0d8pP3NwTpoE62mWutvMB-AhMii_Pk9sux49c1Xkzf6bBSXjmqQ7hkRy2fPnhvRdhIWuV7_20261224_180329 (1).jpg',
+    'Lumii_20261103_151316155.jpg',
+    'file_0000000058208243a0dde78069fab0d4.jpg'
+  ];
+
+  var photosSection = document.createElement('section');
+  photosSection.id = 'photos';
+  photosSection.style.cssText = 'background:#151515;color:#f5f5f0;padding:80px 24px;';
+  photosSection.innerHTML = `
+    <div style="max-width:1000px;margin:0 auto;">
+      <p style="color:#b7e332;letter-spacing:3px;font-size:13px;text-transform:uppercase;font-weight:900;">Photos</p>
+      <h2 style="font-size:42px;line-height:1.1;margin:12px 0 16px;font-weight:900;letter-spacing:-1px;">Marvie Kings</h2>
+      <div style="width:64px;height:3px;background:#2E6BFF;margin:0 0 32px;"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+        ${photos.map(function(src){
+          return '<img src="' + encodeURI(src) + '" alt="Marvie Kings" style="width:100%;height:420px;object-fit:cover;border-radius:16px;display:block;">';
+        }).join('')}
+      </div>
+    </div>`;
+
+  var hour = new Date().getHours();
+  var greeting = hour < 12 ? 'Good morning, sir' : (hour < 17 ? 'Good afternoon, sir' : 'Good evening, sir');
+  var waText = encodeURIComponent(greeting + '. I would like to invite Marvie Kings for an event.\n\nEvent type:\nDate:\nVenue / City:\nExpected audience:\nAdditional details:');
+
+  var eventsSection = document.createElement('section');
+  eventsSection.id = 'events';
+  eventsSection.style.cssText = 'background:#f5f5f0;color:#151515;padding:80px 24px;';
+  eventsSection.innerHTML = `
+    <div style="max-width:900px;margin:0 auto;">
+      <p style="color:#2E6BFF;letter-spacing:3px;font-size:13px;text-transform:uppercase;font-weight:900;">Events</p>
+      <h2 style="font-size:42px;line-height:1.1;margin:12px 0 16px;font-weight:900;letter-spacing:-1px;">Invitations</h2>
+      <div style="width:64px;height:3px;background:#2E6BFF;margin:0 0 24px;"></div>
+      <p style="color:#444;line-height:1.7;max-width:650px;">Marvie Kings is available for speaking engagements, ministry invitations, book readings, and special appearances. Upcoming public events will be announced here.</p>
+      <p style="color:#444;line-height:1.7;">WhatsApp messages go directly to Marvie Kings.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 40px;">
+        <a href="https://wa.me/2349010192620?text=${waText}" target="_blank" style="background:#b7e332;color:#151515;text-decoration:none;font-weight:900;padding:14px 22px;border-radius:999px;">WhatsApp</a>
+        <a href="mailto:contactmarviekings@gmail.com?subject=Invitation%20for%20Marvie%20Kings" style="background:#151515;color:#f5f5f0;text-decoration:none;font-weight:900;padding:14px 22px;border-radius:999px;">Email</a>
+        <a href="#contact-form" style="background:#151515;color:#f5f5f0;text-decoration:none;font-weight:900;padding:14px 22px;border-radius:999px;">Contact Form</a>
+      </div>
+      <form id="contact-form" action="https://formsubmit.co/contactmarviekings@gmail.com" method="POST" style="display:grid;gap:14px;max-width:650px;">
+        <input type="hidden" name="_subject" value="New invitation for Marvie Kings">
+        <input name="name" required placeholder="Your name" style="padding:16px;border:1px solid #ccc;border-radius:12px;font-size:16px;">
+        <input name="email" type="email" required placeholder="Your email" style="padding:16px;border:1px solid #ccc;border-radius:12px;font-size:16px;">
+        <textarea name="message" required rows="6" placeholder="Event type, date, venue / city, expected audience, and additional details" style="padding:16px;border:1px solid #ccc;border-radius:12px;font-size:16px;font-family:inherit;"></textarea>
+        <button type="submit" style="background:#b7e332;color:#151515;border:0;font-weight:900;padding:16px 22px;border-radius:999px;font-size:16px;">Send Invitation</button>
+      </form>
+    </div>`;
+
+  var footer = document.querySelector('footer');
+  if (footer) {
+    footer.parentNode.insertBefore(photosSection, footer);
+    footer.parentNode.insertBefore(eventsSection, footer);
+  } else {
+    document.body.appendChild(photosSection);
+    document.body.appendChild(eventsSection);
+  }
+</script>
 </body>
 </html>
