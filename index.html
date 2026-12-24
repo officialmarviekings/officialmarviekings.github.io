@@ -145,5 +145,45 @@ footer{padding:42px 24px;text-align:center;color:#AAB3BC;font-size:13px;letter-s
   </div>
   </section>
 <footer>Marvie Kings · The herald of a fix</footer>
+<style>
+  .cover-neon{position:relative;overflow:hidden;border-radius:14px;padding:2px;background:rgba(46,107,255,.18);}
+  .cover-neon::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0deg,transparent 300deg,#2E6BFF 335deg,#9fc2ff 350deg,transparent 360deg);animation:neonTravel 4.5s linear infinite;}
+  .cover-neon img{position:relative;z-index:1;display:block;width:100%;border-radius:12px !important;}
+  @keyframes neonTravel{to{transform:rotate(360deg);}}
+  .blue-circle{position:relative;display:inline-block;padding:0 10px;}
+  .blue-circle svg{position:absolute;left:-4px;top:-8px;width:calc(100% + 8px);height:calc(100% + 16px);overflow:visible;transform:rotate(-2deg);pointer-events:none;}
+</style>
+<script>
+  // 1. Hand-circle "designing" in blue
+  var booksHeading = document.querySelector('#books h2');
+  if (booksHeading) {
+    booksHeading.innerHTML = booksHeading.innerHTML.replace(
+      'designing',
+      '<span class="blue-circle">designing<svg viewBox="0 0 240 80" preserveAspectRatio="none"><path d="M118 6 C170 2 232 14 236 34 C240 58 178 76 112 74 C48 72 6 60 5 40 C4 18 58 7 126 8" fill="none" stroke="#2E6BFF" stroke-width="4" stroke-linecap="round"/></svg></span>'
+    );
+    booksHeading.style.lineHeight = '1.25';
+  }
+
+  // 2. Thin blue neon travelling around each book cover
+  document.querySelectorAll('#books article img').forEach(function(img){
+    var wrap = document.createElement('div');
+    wrap.className = 'cover-neon';
+    img.parentNode.insertBefore(wrap, img);
+    wrap.appendChild(img);
+  });
+
+  // 3. Logo dots: blue and lime instead of white and lime
+  var dotCount = 0;
+  document.querySelectorAll('header *, nav *').forEach(function(el){
+    var r = el.getBoundingClientRect();
+    var bg = window.getComputedStyle(el).backgroundColor;
+    var isSmallDot = r.width > 2 && r.width <= 16 && Math.abs(r.width - r.height) < 3;
+    var isWhite = bg === 'rgb(255, 255, 255)' || bg === 'rgb(245, 245, 240)';
+    if (isSmallDot && isWhite) {
+      el.style.backgroundColor = (dotCount % 2 === 0) ? '#2E6BFF' : '#B7E332';
+      dotCount++;
+    }
+  });
+</script>
 </body>
 </html>
