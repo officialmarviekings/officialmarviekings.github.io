@@ -205,5 +205,30 @@ footer{padding:42px 24px;text-align:center;color:#AAB3BC;font-size:13px;letter-s
     }
   });
 </script>
+<script>
+  var music = document.createElement('section');
+  music.id = 'music';
+  music.style.cssText = 'background:#f5f5f0;color:#151515;padding:80px 24px;';
+  music.innerHTML = `
+    <div style="max-width:900px;margin:0 auto;">
+      <p style="color:#2E6BFF;letter-spacing:3px;font-size:13px;text-transform:uppercase;">Music</p>
+      <h2 style="font-size:42px;line-height:1.1;margin:12px 0 16px;">House of TYAGOG</h2>
+      <div style="width:64px;height:3px;background:#2E6BFF;margin:0 0 24px;"></div>
+      <p style="color:#444;line-height:1.7;max-width:650px;">My gospel group. I wrote and composed all the songs. Start with this one:</p>
+      <h3 style="font-size:28px;margin:32px 0 6px;">Hallowed Be Thy Name</h3>
+      <p style="color:#666;margin:0 0 20px;">ft. Min. Cherit</p>
+      <iframe src="https://open.spotify.com/embed/track/0CifIwbJy71D7nRJ0RCUae" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius:12px;"></iframe>
+      <p style="color:#444;line-height:1.7;margin:36px 0 16px;">Listen to House of TYAGOG everywhere:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="https://open.spotify.com/artist/10CwmgBNfKRIWQhkg31t1p" target="_blank" style="background:#151515;color:#f5f5f0;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:999px;">Spotify</a>
+        <a href="https://music.apple.com/us/artist/house-of-tyagog/1678418890" target="_blank" style="background:#151515;color:#f5f5f0;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:999px;">Apple Music</a>
+        <a href="https://music.youtube.com/channel/UC498TnROdJIM3WfxdhdwLww" target="_blank" style="background:#151515;color:#f5f5f0;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:999px;">YouTube Music</a>
+        <a href="https://audiomack.com/houseoftyagog" target="_blank" style="background:#b7e332;color:#151515;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:999px;">Audiomack</a>
+      </div>
+    </div>`;
+  var footer = document.querySelector('footer');
+  if (footer) { footer.parentNode.insertBefore(music, footer); }
+  else { document.body.appendChild(music); }
+</script>
 </body>
 </html>
