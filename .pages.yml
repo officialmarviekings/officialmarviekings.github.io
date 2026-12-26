@@ -1,17 +1,1 @@
-media:
-  input: assets/uploads
-  output: /assets/uploads
-content:
-    - name: blog
-    label: Blog Posts
-    type: collection
-    path: content/blog
-    filename: '{primary}.md'
-    fields:
-            - { name: title, label: Title, type: string, required: true }
-            - { name: date, label: Date, type: date, required: true }
-            - { name: category, label: Category, type: string, default: Reflections }
-            - { name: excerpt, label: Short Summary, type: text }
-            - { name: cover, label: Cover Picture, type: image }
-            - { name: draft, label: Draft (hide from site), type: boolean, default: false }
-            - { name: body, label: Article, type: rich-text, required: true }
+{"media":{"input":"assets/uploads","output":"/assets/uploads"},"content":[{"name":"blog","label":"Blog Posts","type":"collection","path":"content/blog","filename":"{primary}.md","fields":[{"name":"title","label":"Title","type":"string","required":true},{"name":"date","label":"Date","type":"date","required":true},{"name":"category","label":"Category","type":"string","default":"Reflections"},{"name":"excerpt","label":"Short Summary","type":"text"},{"name":"cover","label":"Cover Picture","type":"image"},{"name":"draft","label":"Draft","type":"boolean","default":false},{"name":"body","label":"Article","type":"rich-text","required":true}]}]}
