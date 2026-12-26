@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | Marvie Kings</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="445285.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--graphite:#15191F;--lime:#C8F135;--cream:#F6F1E7;--muted:#C3CBD3}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Manrope',sans-serif;background:var(--graphite);color:#fff;line-height:1.7;min-height:100vh}
+header{padding:24px;display:flex;justify-content:space-between;align-items:center}
+header img{height:52px}
+header a{color:#fff;text-decoration:none;letter-spacing:.24em;font-size:12px;text-transform:uppercase}
+main{max-width:560px;margin:auto;padding:50px 24px 90px}
+.eyebrow{color:var(--lime);letter-spacing:.32em;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:16px}
+h1{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(44px,11vw,72px);line-height:1.05;text-transform:uppercase}
+.lead{color:var(--muted);margin:20px 0 34px}
+.card{background:var(--cream);color:#1D232B;border-radius:24px;padding:30px}
+label{display:block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}
+input{width:100%;padding:15px 16px;border:1px solid #D8D2C4;border-radius:14px;font:inherit;background:#fff}
+button{width:100%;margin-top:26px;background:var(--lime);color:var(--graphite);border:0;border-radius:999px;padding:16px 24px;font:inherit;font-weight:800;cursor:pointer}
+button.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+#message{margin-top:18px;font-weight:700}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html"><img src="445285.png" alt="Marvie Kings MK logo"></a>
+<a href="index.html">← Home</a>
+</header>
+
+<main>
+<p class="eyebrow">Marvie Kings · Private</p>
+<h1>Admin</h1>
+<p class="lead">Login with the admin email and password you created in Firebase.</p>
+
+<form class="card" id="loginForm">
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="email" required>
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<button type="submit">Login</button>
+<p id="message"></p>
+</form>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2>Welcome back.</h2>
+<p id="who"></p>
+<p>Firebase login is working. Bookings, messages and posts will appear here next.</p>
+</div>
+<button class="secondary" id="logout">Logout</button>
+</section>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBJ0P8sZg6HvBDWM2nuywNL8O2UPfHOaJg",
+  authDomain: "marvie-kings--site.firebaseapp.com",
+  projectId: "marvie-kings--site",
+  storageBucket: "marvie-kings--site.firebasestorage.app",
+  messagingSenderId: "283712819020",
+  appId: "1:283712819020:web:9da2a2641c48a23bad89e9",
+  measurementId: "G-BWF4WFG6XR"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const form = document.getElementById("loginForm");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const who = document.getElementById("who");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  message.textContent = "Logging in...";
+  try {
+    await signInWithEmailAndPassword(auth,
+      document.getElementById("email").value.trim(),
+      document.getElementById("password").value);
+  } catch (error) {
+    message.textContent = "Login failed. Check email and password.";
+  }
+});
+
+onAuthStateChanged(auth, (user) => {
+  form.classList.toggle("hidden", !!user);
+  dashboard.classList.toggle("hidden", !user);
+  if (user) who.textContent = "Logged in as " + user.email;
+});
+
+document.getElementById("logout").onclick = () => signOut(auth);
+</script>
+</body>
+</html>
