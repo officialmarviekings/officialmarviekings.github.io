@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marviekings.com.ng/sitemap.xml
