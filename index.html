@@ -350,5 +350,14 @@ footer{padding:42px 24px;text-align:center;color:#AAB3BC;font-size:13px;letter-s
     document.body.appendChild(eventsSection);
   }
 </script>
+  <script>
+document.querySelectorAll('h1,h2,h3,h4').forEach(function(h){
+  if(h.textContent.trim()==='The Pulpit'){
+    var card=h.closest('article')||h.parentElement;
+    card.style.cursor='pointer';
+    card.addEventListener('click',function(){location.href='/pulpit/';});
+  }
+});
+  </script>
 </body>
 </html>
