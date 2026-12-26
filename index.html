@@ -377,5 +377,14 @@ document.querySelectorAll('h1,h2,h3,h4').forEach(function(h){
   }
 });
   </script>
+  <script>
+document.querySelectorAll('h1,h2,h3,h4').forEach(function(h){
+  if(h.textContent.trim()==='The Code'){
+    var card=h.closest('article')||h.parentElement;
+    card.style.cursor='pointer';
+    card.addEventListener('click',function(){location.href='/code/';});
+  }
+});
+  </script>
 </body>
 </html>
