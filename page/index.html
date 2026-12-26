@@ -74,3 +74,18 @@ footer{padding:36px 24px;text-align:center;color:#AAB3BC;font-size:13px;letter-s
 <footer>Marvie Kings · The herald of a fix</footer>
 </body>
 </html>
+<script>
+(function(){
+var s=document.createElement('section');
+s.style.cssText='background:#F6F1E7;color:#1D232B;padding:76px 24px';
+s.innerHTML='<div style="max-width:1100px;margin:auto"><p style="color:#7A8B00;letter-spacing:.32em;font-size:11px;font-weight:800">BLOG · ESSAYS · REFLECTIONS</p><h2 style="font-family:Marcellus,serif;font-weight:400;font-size:clamp(34px,7vw,56px);margin:14px 0 36px">Latest Writing</h2><div id="posts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">Loading posts...</div></div>';
+var f=document.querySelector('footer');f.parentNode.insertBefore(s,f);
+function field(t,k){var m=t.match(new RegExp('^'+k+':\\s*"?([^"\\n]*)"?','m'));return m?m[1].trim():''}
+fetch('https://api.github.com/repos/officialmarviekings/officialmarviekings.github.io/contents/content/blog').then(function(r){return r.json()}).then(function(files){
+return Promise.all(files.filter(function(x){return x.name.endsWith('.md')}).map(function(x){return fetch(x.download_url).then(function(r){return r.text()}).then(function(t){return{slug:x.name.replace('.md',''),title:field(t,'title'),date:field(t,'date'),category:field(t,'category'),excerpt:field(t,'excerpt'),draft:field(t,'draft')}})}));
+}).then(function(posts){
+posts=posts.filter(function(p){return p.draft!=='true'}).sort(function(a,b){return b.date.localeCompare(a.date)});
+document.getElementById('posts').innerHTML=posts.map(function(p){return '<a href="/page/blog/?post='+p.slug+'" style="background:#fff;border-radius:24px;padding:28px;display:block;box-shadow:0 18px 45px rgba(21,25,31,.08)"><small style="color:#7A8B00;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:11px">'+p.category+' · '+p.date+'</small><h3 style="font-family:Marcellus,serif;font-weight:400;font-size:29px;margin:14px 0 10px">'+p.title+'</h3><p style="color:#4B5563;font-size:15px">'+p.excerpt+'</p><p style="font-weight:800;margin-top:18px">Read article →</p></a>'}).join('')||'No posts yet.';
+}).catch(function(){document.getElementById('posts').textContent='Posts could not load. Refresh to try again.'});
+})();
+</script>
