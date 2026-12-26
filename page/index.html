@@ -89,3 +89,18 @@ document.getElementById('posts').innerHTML=posts.map(function(p){return '<a href
 }).catch(function(){document.getElementById('posts').textContent='Posts could not load. Refresh to try again.'});
 })();
 </script>
+<script>
+document.querySelectorAll('section').forEach(function(s){
+  if(s.textContent.indexOf('Latest Writing')>-1)s.style.display='none';
+});
+document.querySelectorAll('h3').forEach(function(h){
+  if(h.textContent.trim()==='Essays & Reflections'){
+    h.textContent='Blogs';
+    var card=h.closest('article')||h.parentElement;
+    var small=card.querySelector('small');if(small)small.textContent='Articles';
+    var p=card.querySelector('p');if(p)p.textContent='Articles and reflections on faith, life, law and becoming. Tap to read, like, share and comment.';
+    card.style.cursor='pointer';
+    card.addEventListener('click',function(){location.href='/page/blog/';});
+  }
+});
+</script>
