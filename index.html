@@ -368,5 +368,14 @@ document.querySelectorAll('h1,h2,h3,h4').forEach(function(h){
   }
 });
   </script>
+  <script>
+document.querySelectorAll('h1,h2,h3,h4').forEach(function(h){
+  if(h.textContent.trim()==='The Courtroom'){
+    var card=h.closest('article')||h.parentElement;
+    card.style.cursor='pointer';
+    card.addEventListener('click',function(){location.href='/courtroom/';});
+  }
+});
+  </script>
 </body>
 </html>
