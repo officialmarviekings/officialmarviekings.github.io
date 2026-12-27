@@ -46,7 +46,7 @@ for path in POSTS:
 <p class="meta">{date} · Marvie Kings</p>{cover_html}
 <article class="article">{body}</article>
 <div class="actions"><button id="share">Share article</button><a class="btn" href="/page/blog/">← All blogs</a></div>
-<div id="comments"></div></main>
+<div id="comments"></div><script type="module" src="/comments.js"></script></div></main>
 <script>document.getElementById('share').onclick=function(){{if(navigator.share){{navigator.share({{title:document.title,url:location.href}})}}else{{navigator.clipboard.writeText(location.href);this.textContent='Link copied ✓'}}}};</script>
 </body></html>'''
     os.makedirs(f"page/blog/{slug}", exist_ok=True)
