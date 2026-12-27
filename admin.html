@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin | Marvie Kings</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/png" href="445285.png">
+<link rel="icon" type="image/png" href="/445285.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -15,29 +15,34 @@ body{font-family:'Manrope',sans-serif;background:var(--graphite);color:#fff;line
 header{padding:24px;display:flex;justify-content:space-between;align-items:center}
 header img{height:52px}
 header a{color:#fff;text-decoration:none;letter-spacing:.24em;font-size:12px;text-transform:uppercase}
-main{max-width:560px;margin:auto;padding:50px 24px 90px}
+main{max-width:900px;margin:auto;padding:40px 24px 90px}
 .eyebrow{color:var(--lime);letter-spacing:.32em;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:16px}
 h1{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(44px,11vw,72px);line-height:1.05;text-transform:uppercase}
-.lead{color:var(--muted);margin:20px 0 34px}
-.card{background:var(--cream);color:#1D232B;border-radius:24px;padding:30px}
+h2{font-family:'Marcellus',serif;font-weight:400;font-size:36px;margin:44px 0 16px}
+.lead{color:var(--muted);margin:16px 0 30px}
+.card{background:var(--cream);color:#1D232B;border-radius:24px;padding:26px;margin:16px 0}
+.card small{color:#7A8B00;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.card h3{font-family:'Marcellus',serif;font-weight:400;font-size:28px;margin:8px 0}
+.card p{color:#4B5563;white-space:pre-wrap}
 label{display:block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}
 input{width:100%;padding:15px 16px;border:1px solid #D8D2C4;border-radius:14px;font:inherit;background:#fff}
-button{width:100%;margin-top:26px;background:var(--lime);color:var(--graphite);border:0;border-radius:999px;padding:16px 24px;font:inherit;font-weight:800;cursor:pointer}
+button{background:var(--lime);color:var(--graphite);border:0;border-radius:999px;padding:14px 24px;font:inherit;font-weight:800;cursor:pointer;margin-top:20px}
 button.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
-#message{margin-top:18px;font-weight:700}
+button.danger{background:#fff;color:#B42318;border:1px solid #F0B8B2;padding:10px 18px}
+#loginForm button{width:100%}
 .hidden{display:none}
+.empty{color:var(--muted)}
 </style>
 </head>
 <body>
 <header>
-<a href="index.html"><img src="445285.png" alt="Marvie Kings MK logo"></a>
-<a href="index.html">← Home</a>
+<a href="/"><img src="/445285.png" alt="Marvie Kings MK logo"></a>
+<a href="/">← Home</a>
 </header>
-
 <main>
 <p class="eyebrow">Marvie Kings · Private</p>
 <h1>Admin</h1>
-<p class="lead">Login with the admin email and password you created in Firebase.</p>
+<p class="lead" id="who">Login with your Firebase admin email and password.</p>
 
 <form class="card" id="loginForm">
 <label for="email">Email</label>
@@ -49,11 +54,10 @@ button.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255
 </form>
 
 <section id="dashboard" class="hidden">
-<div class="card">
-<h2>Welcome back.</h2>
-<p id="who"></p>
-<p>Firebase login is working. Bookings, messages and posts will appear here next.</p>
-</div>
+<h2>Bookings</h2>
+<div id="bookings"><p class="empty">Loading...</p></div>
+<h2>Messages</h2>
+<div id="messages"><p class="empty">Loading...</p></div>
 <button class="secondary" id="logout">Logout</button>
 </section>
 </main>
@@ -61,46 +65,59 @@ button.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, query, orderBy, onSnapshot, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBJ0P8sZg6HvBDWM2nuywNL8O2UPfHOaJg",
-  authDomain: "marvie-kings--site.firebaseapp.com",
-  projectId: "marvie-kings--site",
-  storageBucket: "marvie-kings--site.firebasestorage.app",
-  messagingSenderId: "283712819020",
-  appId: "1:283712819020:web:9da2a2641c48a23bad89e9",
-  measurementId: "G-BWF4WFG6XR"
-};
+const firebaseConfig={apiKey:"AIzaSyBJ0P8sZg6HvBDWM2nuywNL8O2UPfHOaJg",authDomain:"marvie-kings--site.firebaseapp.com",projectId:"marvie-kings--site",storageBucket:"marvie-kings--site.firebasestorage.app",messagingSenderId:"283712819020",appId:"1:283712819020:web:9da2a2641c48a23bad89e9"};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const form=document.getElementById("loginForm");
+const dashboard=document.getElementById("dashboard");
+const message=document.getElementById("message");
+const who=document.getElementById("who");
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-const form = document.getElementById("loginForm");
-const dashboard = document.getElementById("dashboard");
-const message = document.getElementById("message");
-const who = document.getElementById("who");
+function listen(name, elementId){
+  const q=query(collection(db,name),orderBy("createdAt","desc"));
+  onSnapshot(q,(snap)=>{
+    const box=document.getElementById(elementId);
+    if(snap.empty){box.innerHTML='<p class="empty">Nothing yet.</p>';return;}
+    box.innerHTML="";
+    snap.forEach((item)=>{
+      const d=item.data();
+      const date=d.createdAt?.toDate ? d.createdAt.toDate().toLocaleString() : "";
+      const card=document.createElement("article");
+      card.className="card";
+      card.innerHTML=`<small>${esc(d.subject||d.type||name)} · ${esc(d.status||"New")} · ${esc(date)}</small>
+      <h3>${esc(d.name||"No name")}</h3>
+      <p><strong>${esc(d.email||"")}</strong></p>
+      <p>${esc(d.details||"")}</p>`;
+      const btn=document.createElement("button");
+      btn.className="danger";
+      btn.textContent="Delete";
+      btn.onclick=async()=>{if(confirm("Delete this one?")) await deleteDoc(doc(db,name,item.id));};
+      card.appendChild(btn);
+      box.appendChild(card);
+    });
+  },()=>{document.getElementById(elementId).innerHTML='<p class="empty">Could not load. Check Firestore rules.</p>';});
+}
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  message.textContent = "Logging in...";
-  try {
-    await signInWithEmailAndPassword(auth,
-      document.getElementById("email").value.trim(),
-      document.getElementById("password").value);
-  } catch (error) {
-    message.textContent = "Login failed. Check email and password.";
-  }
+form.addEventListener("submit",async(e)=>{
+  e.preventDefault();message.textContent="Logging in...";
+  try{await signInWithEmailAndPassword(auth,document.getElementById("email").value.trim(),document.getElementById("password").value);}
+  catch(error){message.textContent="Login failed. Check email and password.";}
 });
 
-onAuthStateChanged(auth, (user) => {
-  form.classList.toggle("hidden", !!user);
-  dashboard.classList.toggle("hidden", !user);
-  if (user) who.textContent = "Logged in as " + user.email;
+let started=false;
+onAuthStateChanged(auth,(user)=>{
+  form.classList.toggle("hidden",!!user);
+  dashboard.classList.toggle("hidden",!user);
+  who.textContent=user ? "Logged in as "+user.email : "Login with your Firebase admin email and password.";
+  if(user && !started){started=true;listen("bookings","bookings");listen("messages","messages");}
 });
 
-document.getElementById("logout").onclick = () => signOut(auth);
+document.getElementById("logout").onclick=()=>signOut(auth);
 </script>
 </body>
 </html>
