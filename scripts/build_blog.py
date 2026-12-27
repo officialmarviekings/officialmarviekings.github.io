@@ -33,11 +33,6 @@ for path in POSTS:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | Marvie Kings</title>
 <meta name="description" content="{html.escape(excerpt)}">
-<link rel="canonical" href="https://marviekings.com.ng/blog/{slug}.html">
-<meta property="og:type" content="article">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
-<meta property="og:url" content="https://marviekings.com.ng/blog/{slug}.html">
 <meta property="og:image" content="https://marviekings.com.ng/marvie.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{SITE}{url}">
