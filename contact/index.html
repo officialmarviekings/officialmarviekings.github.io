@@ -2,10 +2,93 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=/contact.html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact Us | Marvie Kings</title>
-<link rel="canonical" href="https://marviekings.com.ng/contact.html">
-<script>location.replace("/contact.html");</script>
+<meta name="description" content="Invite, book or contact Marvie Kings for ministry, speaking, creative and technical engagements.">
+<link rel="canonical" href="https://marviekings.com.ng/contact/">
+<link rel="icon" type="image/png" href="/445285.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--graphite:#15191F;--lime:#C8F135;--cream:#F6F1E7;--ink:#1D232B;--muted:#C3CBD3}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Manrope',sans-serif;background:var(--graphite);color:#fff;line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{padding:24px}
+nav{display:flex;justify-content:space-between;align-items:center;letter-spacing:.24em;font-size:12px;text-transform:uppercase}
+.logo{height:52px;width:auto;display:block}
+.hero{padding:70px 24px 80px;max-width:1100px;margin:auto}
+.eyebrow{color:var(--lime);letter-spacing:.32em;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:18px}
+h1{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(52px,12vw,104px);line-height:1;text-transform:uppercase}
+.lead{font-size:19px;color:var(--muted);max-width:720px;margin-top:26px}
+.section{background:var(--cream);color:var(--ink);padding:76px 24px}
+.wrap{max-width:1100px;margin:auto}
+h2{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(34px,7vw,56px);line-height:1.12}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:42px}
+.card{background:#fff;border-radius:24px;padding:28px;box-shadow:0 18px 45px rgba(21,25,31,.08)}
+.card small{color:#7A8B00;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:11px}
+.card h3{font-family:'Marcellus',serif;font-weight:400;font-size:29px;margin:14px 0 10px}
+.card p{color:#4B5563;font-size:15px;margin-bottom:20px}
+.btn{display:inline-block;background:var(--lime);color:var(--graphite);padding:14px 24px;border-radius:999px;font-weight:800;font-size:14px;border:0;cursor:pointer;font-family:inherit}
+.formwrap{padding:76px 24px}
+form{max-width:720px;margin:36px auto 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:30px}
+label{display:block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}
+input,select,textarea{width:100%;padding:15px 16px;border:1px solid rgba(255,255,255,.2);border-radius:14px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+form .btn{width:100%;margin-top:26px;padding:16px 24px}
+#message{margin-top:16px;font-weight:700;color:var(--lime)}
+footer{padding:36px 24px;text-align:center;color:#AAB3BC;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.12)}
+</style>
 </head>
-<body></body>
+<body>
+<header><nav>
+<a href="/"><img class="logo" src="/445285.png" alt="Marvie Kings MK logo"></a>
+<a href="/">← Home</a>
+</nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow">Invite · Book · Build · Become</p>
+<h1>Contact<br>Us</h1>
+<p class="lead">Marvie Kings is available for ministry, speaking, creative and technical engagements. Choose a path below, or send a message directly.</p>
+</section>
+<section class="section"><div class="wrap">
+<h2>Start the conversation.</h2>
+<div class="cards">
+<article class="card"><small>The Pulpit</small><h3>Music &amp; Ministry</h3><p>Invite Marvie Kings to minister in songs or the Word at your programme, concert, vigil or gathering.</p><a class="btn" href="/pulpit/">Book / Enquire</a></article>
+<article class="card"><small>The Page</small><h3>Books &amp; Writing</h3><p>Book enquiries, writing invitations, and design work for authors and ministries.</p><a class="btn" href="/page/">Explore</a></article>
+<article class="card"><small>The Courtroom</small><h3>Law &amp; Speaking</h3><p>Speaking, teaching and conversations where faith, law and life meet.</p><a class="btn" href="/courtroom/">Explore</a></article>
+<article class="card"><small>The Code</small><h3>Creative &amp; Technical</h3><p>Websites, design and technical help for people and ministries building something.</p><a class="btn" href="/code/">Explore</a></article>
+</div>
+</div></section>
+<section class="formwrap">
+<div class="wrap" style="text-align:center"><p class="eyebrow">Send a message</p><h2>Write to us</h2></div>
+<form id="contactForm">
+<label for="name">Your name</label><input id="name" required>
+<label for="email">Your email</label><input id="email" type="email" required>
+<label for="subject">Subject</label>
+<select id="subject"><option>Ministry Invitation</option><option>Music Ministry</option><option>Speaking</option><option>Books &amp; Writing</option><option>Design</option><option>Website / Technical</option><option>Other</option></select>
+<label for="details">Message</label>
+<textarea id="details" required placeholder="Tell us about your programme, project or enquiry..."></textarea>
+<button class="btn" type="submit">Send Message</button>
+<p id="message"></p>
+</form>
+</section>
+</main>
+<footer>Marvie Kings · The herald of a fix</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBJ0P8sZg6HvBDWM2nuywNL8O2UPfHOaJg",authDomain:"marvie-kings--site.firebaseapp.com",projectId:"marvie-kings--site",storageBucket:"marvie-kings--site.firebasestorage.app",messagingSenderId:"283712819020",appId:"1:283712819020:web:9da2a2641c48a23bad89e9"};
+const db=getFirestore(initializeApp(firebaseConfig));
+const form=document.getElementById("contactForm");
+const message=document.getElementById("message");
+form.addEventListener("submit",async(e)=>{
+e.preventDefault();message.textContent="Sending...";
+try{
+await addDoc(collection(db,"messages"),{name:document.getElementById("name").value.trim(),email:document.getElementById("email").value.trim(),subject:document.getElementById("subject").value,details:document.getElementById("details").value.trim(),status:"New",createdAt:serverTimestamp()});
+form.reset();message.textContent="Message sent. Thank you, we will get back to you.";
+}catch(error){message.textContent="Message no send. Please try again.";}
+});
+</script>
+</body>
 </html>
