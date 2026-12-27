@@ -58,6 +58,8 @@ button.danger{background:#fff;color:#B42318;border:1px solid #F0B8B2;padding:10p
 <div id="bookings"><p class="empty">Loading...</p></div>
 <h2>Messages</h2>
 <div id="messages"><p class="empty">Loading...</p></div>
+  <h2>Comments</h2>
+<div id="comments"><p class="empty">Loading...</p></div>
 <button class="secondary" id="logout">Logout</button>
 </section>
 </main>
@@ -114,7 +116,7 @@ onAuthStateChanged(auth,(user)=>{
   form.classList.toggle("hidden",!!user);
   dashboard.classList.toggle("hidden",!user);
   who.textContent=user ? "Logged in as "+user.email : "Login with your Firebase admin email and password.";
-  if(user && !started){started=true;listen("bookings","bookings");listen("messages","messages");}
+  if(user && !started){started=true;listen("bookings","bookings");listen("messages","messages");listen("comments","comments");}
 });
 
 document.getElementById("logout").onclick=()=>signOut(auth);
