@@ -67,11 +67,31 @@ footer{padding:36px 24px;text-align:center;color:#AAB3BC;font-size:13px;letter-s
 <section class="cta">
 <h2>Invite Marvie Kings</h2>
 <p>For music ministration, speaking, programme planning or counselling, start the conversation from the contact page.</p>
-<a class="btn" href="contact.html">Contact Us</a>
+<a class="btn" href="contact">Contact Us</a>
 </section>
 </main>
 
-<footer>Marvie Kings · The herald of a fix</footer>
+<section style="padding:76px 24px;background:#15191F;color:#fff">
+  <div style="max-width:720px;margin:auto;text-align:center">
+    <p style="color:#C8F135;letter-spacing:.32em;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:16px">Book / Invite</p>
+    <h2 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(34px,7vw,56px);line-height:1.12">Invite Marvie Kings</h2>
+    <p style="color:#C3CBD3;margin-top:18px">For concerts, vigils, conferences, church programmes and special gatherings.</p>
+  </div>
+
+  <form style="max-width:720px;margin:36px auto 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:30px;text-align:left">
+    <label style="display:block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px">Your name / Church</label>
+    <input required style="width:100%;padding:15px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);font:inherit;background:#fff;color:#1D232B">
+
+    <label style="display:block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px">Your email</label>
+    <input type="email" required style="width:100%;padding:15px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);font:inherit;background:#fff;color:#1D232B">
+
+    <label style="display:block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px">Programme details</label>
+    <textarea required placeholder="Date, venue, city, type of programme, and what you are inviting Marvie Kings to do..." style="width:100%;min-height:150px;padding:15px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);font:inherit;background:#fff;color:#1D232B"></textarea>
+
+    <button type="submit" style="width:100%;margin-top:26px;background:#C8F135;color:#15191F;border:0;border-radius:999px;padding:16px 24px;font:inherit;font-weight:800;cursor:pointer">Send Invitation</button>
+  </form>
+</section>
+  <footer>Marvie Kings · The herald of a fix</footer>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
