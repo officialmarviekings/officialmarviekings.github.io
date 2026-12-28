@@ -1,4 +1,5 @@
 import os, re, html, glob
+from datetime import datetime
 import markdown
 
 SITE = "https://marviekings.com.ng"
@@ -21,13 +22,17 @@ for path in POSTS:
     slug = os.path.basename(path)[:-3]
     title = meta.get("title", slug)
     date = meta.get("date", "")
+        try:
+        display_date = datetime.strptime(date[:10], "%Y-%m-%d").strftime("%b %d, %Y")
+    except:
+        display_date = date
     category = meta.get("category", "Reflections")
     excerpt = meta.get("excerpt", "")
     cover = meta.get("cover", "")
     body = markdown.markdown(parts[2].strip())
     url = f"/page/blog/{slug}/"
     urls.append(url)
-    cards.append((date, f'<a class="card" href="{url}"><small>{html.escape(category)} · {date}</small><h2>{html.escape(title)}</h2><p>{html.escape(excerpt)}</p><strong>Read article →</strong></a>'))
+    cards.append((date, f'<a class="card" href="{url}"><small>{html.escape(category)} · {display_date}</small><h2>{html.escape(title)}</h2><p>{html.escape(excerpt)}</p><strong>Read article →</strong></a>'))
     cover_html = f'<img src="{cover}" style="width:100%;border-radius:24px;margin:26px 0">' if cover else ""
     page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -41,11 +46,11 @@ for path in POSTS:
 <meta property="og:type" content="article">
 <link rel="icon" href="/445285.png">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<style>body{{margin:0;font-family:Manrope,sans-serif;background:#15191F;color:#fff;line-height:1.8}}header{{padding:24px;display:flex;justify-content:space-between;align-items:center}}header img{{height:52px}}header a{{color:#fff;text-decoration:none;letter-spacing:.24em;font-size:12px;text-transform:uppercase}}main{{max-width:900px;margin:auto;padding:50px 24px 90px}}.eyebrow{{color:#C8F135;letter-spacing:.32em;font-size:11px;font-weight:800;text-transform:uppercase}}h1{{font-family:Marcellus,serif;font-weight:400;font-size:clamp(44px,10vw,80px);line-height:1.05;margin:16px 0}}.meta{{color:#C3CBD3}}.article{{font-size:18px;color:#E6EBEF}}.article img{{max-width:100%;border-radius:18px}}.actions{{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.16)}}button,.btn{{background:#C8F135;color:#15191F;border:0;border-radius:999px;padding:14px 24px;font-weight:800;font-family:inherit;cursor:pointer;text-decoration:none}}.btn{{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}}</style>
+<style>body{{margin:0;font-family:Manrope,sans-serif;background:#15191F;color:#fff;line-height:1.8}}header{{padding:24px;display:flex;justify-content:space-between;align-items:center}}header img{{height:52px}}header a{{color:#fff;text-decoration:none;letter-spacing:.24em;font-size:12px;text-transform:uppercase}}main{{max-width:900px;margin:auto;padding:50px 24px 90px}}.eyebrow{{color:#C8F135;letter-spacing:.32em;font-size:11px;font-weight:800;text-transform:uppercase}}h1{{font-family:Marcellus,serif;font-weight:400;font-size:clamp(44px,10vw,80px);line-height:1.05;margin:16px 0}}.meta{{color:#C3CBD3}}.article{{font-size:18px;color:#E6EBEF}}.article img{{max-width:100%;border-radius:18px}}.actions{{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.16)}}button,.btn{{background:#C8F135;color:#15191F;border:0;border-radius:999px;padding:14px 24px;font-weight:800;font-family:inherit;cursor:pointer;text-decoration:none}}.btn{{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}}.eyebrow::after{content:"";display:block;width:54px;height:3px;background:#2E6BFF;margin-top:12px;border-radius:99px}.article a{color:#6EA8FF}.article blockquote{border-left:3px solid #2E6BFF;margin-left:0;padding-left:20px}</style>
 </head><body>
 <header><a href="/"><img src="/445285.png" alt="Marvie Kings"></a><a href="/page/blog/">← Blogs</a></header>
 <main><p class="eyebrow">{html.escape(category)}</p><h1>{html.escape(title)}</h1>
-<p class="meta">{date} · Marvie Kings</p>{cover_html}
+<p class="meta">{display_date} · Marvie Kings</p>{cover_html}
 <article class="article">{body}</article>
 <div class="actions"><button id="share">Share article</button><a class="btn" href="/page/blog/">← All blogs</a></div>
 <div id="comments"></div><script type="module" src="/comments.js"></script></div></main>
@@ -62,7 +67,7 @@ listing = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <link rel="canonical" href="{SITE}/page/blog/">
 <link rel="icon" href="/445285.png">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<style>body{{margin:0;font-family:Manrope,sans-serif;background:#15191F;color:#fff;line-height:1.8}}header{{padding:24px;display:flex;justify-content:space-between;align-items:center}}header img{{height:52px}}header a{{color:#fff;text-decoration:none;letter-spacing:.24em;font-size:12px;text-transform:uppercase}}main{{max-width:900px;margin:auto;padding:50px 24px 90px}}.eyebrow{{color:#C8F135;letter-spacing:.32em;font-size:11px;font-weight:800;text-transform:uppercase}}h1{{font-family:Marcellus,serif;font-weight:400;font-size:clamp(48px,11vw,88px);margin:16px 0}}.card{{display:block;background:#F6F1E7;color:#1D232B;border-radius:24px;padding:30px;margin:18px 0;text-decoration:none}}.card small{{color:#7A8B00;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:11px}}.card h2{{font-family:Marcellus,serif;font-weight:400;font-size:34px;margin:10px 0}}</style>
+<style>body{{margin:0;font-family:Manrope,sans-serif;background:#15191F;color:#fff;line-height:1.8}}header{{padding:24px;display:flex;justify-content:space-between;align-items:center}}header img{{height:52px}}header a{{color:#fff;text-decoration:none;letter-spacing:.24em;font-size:12px;text-transform:uppercase}}main{{max-width:900px;margin:auto;padding:50px 24px 90px}}.eyebrow{{color:#C8F135;letter-spacing:.32em;font-size:11px;font-weight:800;text-transform:uppercase}}h1{{font-family:Marcellus,serif;font-weight:400;font-size:clamp(48px,11vw,88px);margin:16px 0}}.card{{display:block;background:#F6F1E7;color:#1D232B;border-radius:24px;padding:30px;margin:18px 0;text-decoration:none}}.card small{{color:#7A8B00;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:11px}}.card h2{{font-family:Marcellus,serif;font-weight:400;font-size:34px;margin:10px 0}}.card{border-top:3px solid #2E6BFF}</style>
 </head><body>
 <header><a href="/"><img src="/445285.png" alt="Marvie Kings"></a><a href="/page/">← The Page</a></header>
 <main><p class="eyebrow">The Page</p><h1>Blogs</h1>
