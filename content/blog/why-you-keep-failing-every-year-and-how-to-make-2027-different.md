@@ -210,7 +210,7 @@ Because a year is not built by writing plans for a year.
 
 A year is built by what happens inside its days.
 
-In my book, [*How to Win in Life as a Human,*](www.selar.com/startwinning) I introduce a principle:
+In my book, [*How to Win in Life as a Human,*](https://selar.com/startwinning) I introduce a principle:
 
 > **Think in years, live in days.**
 
